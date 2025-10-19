@@ -1,29 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sv">
-  <head>
-    <meta charset="utf-8" />
-<title>Tabell med kantlinjer</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-<table>
-<tr>
-    <th>Rubrik 1</th>
-    <th>Rubrik 2</th>
-    <th>Rubrik 3</th>
-  </tr>
-  <tr>
-    <td>Cell 1</td>
-    <td>Cell 2</td>
-    <td>Cell 3</td>
-  </tr>
-  <tr>
-    <td>Cell 4</td>
-    <td>Cell 5</td>
-    <td>Cell 6</td>
-  </tr>
-  <tr>
-    <td>Cell 7</td>
-    <td>Cell 8</td>
-    <td>Cell 9</td>
-  </tr>
-</table>
+<head>
+  <meta charset="UTF-8">
+  <title>Träningsquiz – Nätverksteknologier (NAINAK0)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+    h1 { color: #004080; }
+    .question { margin-bottom: 20px; }
+    .question h3 { margin-bottom: 8px; }
+    button { margin-top: 20px; padding: 10px 20px; }
+    .result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Träningsquiz – Nätverksteknologier (första 8 veckor)</h1>
+  <form id="quizForm">
+    
+    <div class="question">
+      <h3>1. Vad är huvudfunktionen hos en router?</h3>
+      <label><input type="radio" name="q1" value="fel"> Att lagra data</label><br>
+      <label><input type="radio" name="q1" value="fel"> Att öka hastigheten</label><br>
+      <label><input type="radio" name="q1" value="rätt"> Att styra trafik mellan nätverk</label><br>
+      <label><input type="radio" name="q1" value="fel"> Att koppla ihop datorer i ett LAN</label>
+    </div>
+
+    <div class="question">
+      <h3>2. Vilken adress används för att identifiera en enhet i ett nätverk?</h3>
+      <label><input type="radio" name="q2" value="rätt"> IP-adress</label><br>
+      <label><input type="radio" name="q2" value="fel"> Postnummer</label><br>
+      <label><input type="radio" name="q2" value="fel"> E-postadress</label><br>
+      <label><input type="radio" name="q2" value="fel"> MAC-adress</label>
+    </div>
+
+    <div class="question">
+      <h3>3. Vilket lager i OSI-modellen hanterar IP-adresser?</h3>
+      <label><input type="radio" name="q3" value="fel"> Applikationslagret</label><br>
+      <label><input type="radio" name="q3" value="fel"> Transportlagret</label><br>
+      <label><input type="radio" name="q3" value="rätt"> Nätverkslagret</label><br>
+      <label><input type="radio" name="q3" value="fel"> Länklagret</label>
+    </div>
+
+    <div class="question">
+      <h3>4. Vad gör DNS i ett nätverk?</h3>
+      <label><input type="radio" name="q4" value="rätt"> Översätter domännamn till IP-adresser</label><br>
+      <label><input type="radio" name="q4" value="fel"> Krypterar all trafik</label><br>
+      <label><input type="radio" name="q4" value="fel"> Fördelar bandbredd</label><br>
+      <label><input type="radio" name="q4" value="fel"> Skyddar mot virus</label>
+    </div>
+
+    <div class="question">
+      <h3>5. Vilken typ av kabel används oftast i lokala nätverk?</h3>
+      <label><input type="radio" name="q5" value="rätt"> Ethernetkabel</label><br>
+      <label><input type="radio" name="q5" value="fel"> HDMI-kabel</label><br>
+      <label><input type="radio" name="q5" value="fel"> Koaxialkabel</label><br>
+      <label><input type="radio" name="q5" value="fel"> USB-kabel</label>
+    </div>
+
+    <button type="button" onclick="checkAnswers()">Rätta quiz</button>
+  </form>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function checkAnswers() {
+      const form = document.getElementById('quizForm');
+      const answers = form.querySelectorAll('input[type=radio]:checked');
+      let score = 0;
+      answers.forEach(ans => {
+        if (ans.value === "rätt") score++;
+      });
+      document.getElementById('result').textContent =
+        "Du fick " + score + " av 5 rätt!";
+    }
+  </script>
+</body>
+</html>
